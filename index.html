@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IKEA: Lost in the Labyrinth</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="screen-title" class="screen active">
+      <div class="title-art">
+        <pre id="title-ascii"></pre>
+      </div>
+      <h1 class="title-main">IKEA</h1>
+      <h2 class="title-sub">Lost in the Labyrinth</h2>
+      <p class="title-tagline">A man. A store. An endless maze of flat-pack furniture.</p>
+      <p class="title-tagline2">Find your wife before the store closes.</p>
+      <button class="btn-primary" id="btn-start">NEW GAME</button>
+      <button class="btn-secondary" id="btn-continue" style="display:none">CONTINUE</button>
+    </div>
+
+    <div id="screen-intro" class="screen">
+      <div id="intro-text" class="story-box"></div>
+      <button class="btn-primary" id="btn-intro-next">Next ▶</button>
+    </div>
+
+    <div id="screen-map" class="screen">
+      <div id="hud">
+        <div id="hud-left">
+          <span class="hud-name">BJÖRN</span>
+          <div class="stat-bar">
+            <span class="stat-label">HP</span>
+            <div class="bar-bg"><div id="hp-bar" class="bar hp"></div></div>
+            <span id="hp-text" class="stat-val">80/80</span>
+          </div>
+          <div class="stat-bar">
+            <span class="stat-label">SP</span>
+            <div class="bar-bg"><div id="sp-bar" class="bar sp"></div></div>
+            <span id="sp-text" class="stat-val">40/40</span>
+          </div>
+          <div class="stat-bar">
+            <span class="stat-label">SAN</span>
+            <div class="bar-bg"><div id="san-bar" class="bar san"></div></div>
+            <span id="san-text" class="stat-val">100/100</span>
+          </div>
+        </div>
+        <div id="hud-right">
+          <div>Floor: <span id="hud-floor">1</span></div>
+          <div>Gold: <span id="hud-gold">0</span> kr</div>
+          <div>Time: <span id="hud-time">09:00</span></div>
+          <div>Steps: <span id="hud-steps">0</span></div>
+        </div>
+      </div>
+
+      <div id="map-area">
+        <canvas id="map-canvas"></canvas>
+      </div>
+
+      <div id="map-footer">
+        <div id="map-controls">
+          <button class="dir-btn" id="btn-up">▲</button>
+          <div class="dir-row">
+            <button class="dir-btn" id="btn-left">◀</button>
+            <button class="dir-btn center-btn" id="btn-wait">•</button>
+            <button class="dir-btn" id="btn-right">▶</button>
+          </div>
+          <button class="dir-btn" id="btn-down">▼</button>
+        </div>
+        <div id="action-buttons">
+          <button class="action-btn" id="btn-inventory">BAG</button>
+          <button class="action-btn" id="btn-skills">SKILLS</button>
+          <button class="action-btn" id="btn-map-full">MAP</button>
+          <button class="action-btn" id="btn-help">HELP</button>
+        </div>
+        <div id="message-log">
+          <div id="message-text">You are lost. Find your wife.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-battle" class="screen">
+      <div id="battle-scene">
+        <div id="battle-bg"></div>
+        <div id="enemy-area">
+          <div id="enemy-sprite"></div>
+          <div id="enemy-info">
+            <div id="enemy-name">Enemy</div>
+            <div class="stat-bar">
+              <span class="stat-label">HP</span>
+              <div class="bar-bg"><div id="enemy-hp-bar" class="bar hp"></div></div>
+              <span id="enemy-hp-text" class="stat-val">0/0</span>
+            </div>
+          </div>
+        </div>
+        <div id="player-battle-area">
+          <div id="player-sprite"></div>
+          <div id="player-battle-stats">
+            <div class="stat-bar">
+              <span class="stat-label">HP</span>
+              <div class="bar-bg"><div id="battle-hp-bar" class="bar hp"></div></div>
+              <span id="battle-hp-text" class="stat-val">0/0</span>
+            </div>
+            <div class="stat-bar">
+              <span class="stat-label">SP</span>
+              <div class="bar-bg"><div id="battle-sp-bar" class="bar sp"></div></div>
+              <span id="battle-sp-text" class="stat-val">0/0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="battle-log">
+        <div id="battle-log-text"></div>
+      </div>
+      <div id="battle-menu">
+        <div id="battle-actions">
+          <button class="battle-btn" id="bb-attack">⚔ ATTACK</button>
+          <button class="battle-btn" id="bb-skills">✨ SKILLS</button>
+          <button class="battle-btn" id="bb-items">🎒 ITEMS</button>
+          <button class="battle-btn" id="bb-flee">🏃 FLEE</button>
+        </div>
+        <div id="battle-submenu" class="hidden"></div>
+      </div>
+    </div>
+
+    <div id="screen-shop" class="screen">
+      <div class="shop-header">
+        <h2 id="shop-name">IKEA Shop</h2>
+        <div>Gold: <span id="shop-gold">0</span> kr</div>
+      </div>
+      <div id="shop-items"></div>
+      <button class="btn-primary" id="btn-shop-leave">Leave Shop</button>
+    </div>
+
+    <div id="screen-gameover" class="screen">
+      <h1 class="gameover-title">GAME OVER</h1>
+      <p id="gameover-reason"></p>
+      <p class="gameover-sub">The store closes. You are still lost.</p>
+      <button class="btn-primary" id="btn-retry">TRY AGAIN</button>
+    </div>
+
+    <div id="screen-victory" class="screen">
+      <h1 class="victory-title">★ YOU FOUND HER ★</h1>
+      <div id="victory-scene"></div>
+      <p id="victory-text"></p>
+      <p id="victory-stats"></p>
+      <button class="btn-primary" id="btn-play-again">Play Again</button>
+    </div>
+
+    <div id="screen-inventory" class="screen overlay">
+      <h2>Inventory</h2>
+      <div id="inventory-list"></div>
+      <div id="inventory-stats">
+        <h3>BJÖRN's Stats</h3>
+        <div id="stat-details"></div>
+      </div>
+      <button class="btn-primary" id="btn-inv-close">Close</button>
+    </div>
+
+    <div id="screen-skills" class="screen overlay">
+      <h2>Skills</h2>
+      <div id="skills-list"></div>
+      <button class="btn-primary" id="btn-skills-close">Close</button>
+    </div>
+
+    <div id="screen-fullmap" class="screen overlay">
+      <h2>Floor Map</h2>
+      <canvas id="full-map-canvas"></canvas>
+      <button class="btn-primary" id="btn-fullmap-close">Close</button>
+    </div>
+
+    <div id="screen-event" class="screen overlay">
+      <div id="event-content">
+        <div id="event-sprite"></div>
+        <h3 id="event-title"></h3>
+        <p id="event-desc"></p>
+        <div id="event-choices"></div>
+      </div>
+    </div>
+
+    <div id="screen-levelup" class="screen overlay">
+      <h2>LEVEL UP!</h2>
+      <div id="levelup-content"></div>
+      <button class="btn-primary" id="btn-levelup-ok">OK!</button>
+    </div>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/mapgen.js"></script>
+  <script src="src/battle.js"></script>
+  <script src="src/events.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
